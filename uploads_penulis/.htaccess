@@ -1,0 +1,15 @@
+# Mencegah eksekusi file PHP di folder uploads
+# Sesuai ketentuan keamanan soal UTS
+
+# Tolak akses ke semua file PHP
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
+
+# Hanya izinkan akses ke file gambar
+<FilesMatch "\.(jpg|jpeg|png|gif|webp)$">
+    Require all granted
+</FilesMatch>
+
+# Tolak akses langsung ke semua file lain yang mencurigakan
+Options -Indexes
